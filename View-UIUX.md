@@ -1,16 +1,18 @@
 # UI/UX:
+
 [FlowChart Link](https://www.figma.com/file/oVFuzwUVKZo2MmqbBeb5pS/Untitled?node-id=0%3A1&t=K0zdWWU1p1BdZbGw-1)
 <img width="1053" alt="Screen Shot 2022-12-09 at 3 29 52 PM" src="https://user-images.githubusercontent.com/55904422/206791505-012f6deb-da97-42a2-996d-729d9e5046bd.png">
 
 
 
-
+Our initial UI/UX was designed in Figma, but since we have conducted user testing to target weak and confusing points in our front end design. See our previous design here:
 [Figma Link](https://www.figma.com/file/qciwUohrhiFbRevX9wM8M7/Updated-Front-End?node-id=0%3A1)
-
 [Figma Screenshot](https://drive.google.com/file/d/1TuR8VdN7Ho30jI34RKxp_fxNuPlaJ--4/view?usp=sharing)
 
 
+Our mock usability tests have allowed us to create a unified interface that allows users to easily access the driver and host interface at the touch of a button that easily toggles the two views. Additionally, we have created less options in the bottom navigation bar to reduce confusion for our users. In particular, we added our Smart-Routing feature to be easily accessible on the main driver screen without the need to navigate through menus. We have found this interface to be more logical and streamlined for a fast and easy user experience. We have included input validation in signing in, signing up, and to create chargers, as well as integration of the google maps api for address validation.
 
+To help users know if they are signed in or not, our app will display their profile picture in the upper right hand corner of the screen to indicate their status. One account can be used for both a host and driver, so there is no need to switch back and forth between accounts.
 
 # Driver Pages
 
