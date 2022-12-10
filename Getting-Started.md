@@ -1,9 +1,10 @@
 # Front End
 1. Clone the GitHub repo https://github.com/sjcummins/chargEVrywhere.git
 2. In terminal go to the folder ProjectTrial2 and then the folder SwiftUIChatter
-3. Run the command pod install to download necessary packages for Google Maps and Google Places and AlamoFire
+3. Run the command ```pod install``` to download necessary packages for Google Maps and Google Places and AlamoFire
 4. Select SwiftUIChatter in the side bar, in the middle pane select 'Info' and add "Privacy - Location When In Usage Description"
 5. Click the run button (also in the upper left) to build and run the project on the device you selected 
+6. Configure and install necessary certificates to run the app on the simulator or physical device
 
 # Back End
 You can follow the following steps to get the back end set up on your machine.
