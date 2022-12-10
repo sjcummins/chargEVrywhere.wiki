@@ -3,15 +3,31 @@ Our python backend features an array of GET and POST requests that allow the fro
 
 # GET
 
-1. getUser
-Info: This function requires a user_id
+## 1. getUser
+This function requires a user_id and returns information about the user affiliated with that user_id. Every user_id is unique to a user of the app.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L11-L36)
 
 This function requires input of the form:
 ```
 https://18.225.8.255/getUser/?user_id=1
 ```
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```user_id``` | JSON | int | User ID |
+| ```first_name``` | JSON | string | First name |
+| ```last_name``` | JSON | string | Last name |
+| ```year_of_birth``` | JSON | int | year of birth |
+| ```month_of_birth``` | JSON | int | month of birth |
+| ```day_of_birth``` | JSON | int | date of birth |
+| ```username``` | JSON | string | username |
+| ```password``` | JSON | string | password |
+| ```charging_since``` | JSON | string | Sign up date |
+| ```description``` | JSON | string | user self-description |
 
-This function returns:
+**Example**
+
 ```
 {
 	"user_id": 1,
@@ -26,12 +42,32 @@ This function returns:
 	"description": "I am Branden Mayday. I drive a car."
 }
 ```
-2. getUser2
+## 2. getUser2
+This function requires a user_id and returns information about the user affiliated with that user_id. Every user_id is unique to a user of the app. This function differs from getUser as it returns the image the user uploads as their profile picture.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L38-L64)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getUser/?user_id=1
 ```
-This function returns:
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```user_id``` | JSON | int | User ID |
+| ```first_name``` | JSON | string | First name |
+| ```last_name``` | JSON | string | Last name |
+| ```year_of_birth``` | JSON | int | year of birth |
+| ```month_of_birth``` | JSON | int | month of birth |
+| ```day_of_birth``` | JSON | int | date of birth |
+| ```username``` | JSON | string | username |
+| ```password``` | JSON | string | password |
+| ```charging_since``` | JSON | string | Sign up date |
+| ```description``` | JSON | string | user self-description |
+| ```img_url``` | JSON | string | user profile picture |
+
+**Example**
+
 ```
 {
 	"user_id": 1,
@@ -48,25 +84,61 @@ This function returns:
 }
 ```
 
-3. getLogin
+## 3. getLogin
+This function requires a username and password and returns the user_id affiliated with those login credentials. Every username is unique to a user of the app, so the request guarantees to return no more than one user_id.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L66-L83)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getLogin/?username=bmayday&password=password1234
 
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```user_id``` | JSON | int | User ID |
+
+**Example**
+
 ```
 {
 	"user_id": 1
 }
 ```
 
-5. getChargerInfo
+## 4. getChargerInfo
+This function requires a user_id and returns information about the charger affiliated with that user_id. The returned cid is unique to every charger.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L85-L114)
+
+This function requires input of the form:
 ```
 https://18.225.8.255/getChargerInfo/?user_id=2
 
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```cid``` | JSON | int | Charger ID |
+| ```user_id``` | JSON | int | User ID |
+| ```available``` | JSON | string | Bool if charger is available |
+| ```start_time_availability``` | JSON | string | Charge start time availability |
+| ```end_time_availability``` | JSON | string | Charge end time availability |
+| ```charger_type``` | JSON | string | Type of Charger |
+| ```price``` | JSON | string | Price of Charger |
+| ```street_address``` | JSON | string | Address of Charger |
+| ```city_address``` | JSON | string | City of Charger |
+| ```state_address``` | JSON | string | State of Charger |
+| ```zipcode_address``` | JSON | string | Zipcode of Charger |
+| ```latitude``` | JSON | string | Latitude of Charger |
+| ```Longitude``` | JSON | string | Longitude of Charger |
+
+
+**Example**
+
 ```
 {
 	"cid": 1,
@@ -85,12 +157,38 @@ This function returns:
 }
 ```
 
-6. getChargerWindow
+## 5. getChargerWindow
+This function requires a cid and returns information about the charger affiliated with that cid. The returned cid is unique to every charger.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L116-L145)
+
+This function requires input of the form:
+
 ```
 https://18.225.8.255/getChargerWindow/?cid=1
 
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```cid``` | JSON | int | Charger ID |
+| ```user_id``` | JSON | int | User ID |
+| ```available``` | JSON | string | Bool if charger is available |
+| ```start_time_availability``` | JSON | string | Charge start time availability |
+| ```end_time_availability``` | JSON | string | Charge end time availability |
+| ```charger_type``` | JSON | string | Type of Charger |
+| ```price``` | JSON | string | Price of Charger |
+| ```street_address``` | JSON | string | Address of Charger |
+| ```city_address``` | JSON | string | City of Charger |
+| ```state_address``` | JSON | string | State of Charger |
+| ```zipcode_address``` | JSON | string | Zipcode of Charger |
+| ```latitude``` | JSON | string | Latitude of Charger |
+| ```Longitude``` | JSON | string | Longitude of Charger |
+
+
+**Example**
+
 ```
 {
 	"cid": 1,
@@ -109,12 +207,23 @@ This function returns:
 }
 ```
 
-7. getLocalChargers 
+## 6. getLocalChargers
+This function requires latitude and longitude information. Furthermore the user must provide a radius in units miles. This function will provide the affiliated cids of any chargers within the radius of the lat/long coordinates. The returned cids are unique to every charger.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L147-L171)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getLocalChargers/?latitude=42&longitude=-83&radius=10
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```cid``` | JSON | int | Charger ID |
+
+**Example**
+
 ```
 {
   "cid": [
@@ -123,25 +232,31 @@ This function returns:
 	   ]
 }
 ```
-7. getAddCharger 
-This function requires input of the form:
-```
-https://18.225.8.255/getAddCharger/?user_id=2
-```
-This function returns:
-```
-{
-	"user_id": 2,
-	"cid": 1
-}
-```
 
-8. getReview
+## 7. getReview
+This function requires the review_id of a review currently in the database. This function will provide the affiliated review information corresponding to the provided review_id.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L192-L215)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getReview/?review_id=1
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```review_id``` | JSON | int | Review ID |
+| ```review_date``` | JSON | string | Date of Review |
+| ```stars``` | JSON | string | # of stars out of 5 |
+| ```subject``` | JSON | string | contents of review |
+| ```message``` | JSON | string | message |
+| ```receiving_review_type``` | JSON | string | States if driver or host is receiving review |
+| ```host_id``` | JSON | int | Host ID |
+| ```driver_id``` | JSON | int | Driver ID |
+
+**Example**
+
 ```
 {
 	"review_id": 1,
@@ -155,23 +270,55 @@ This function returns:
 }
 ```
 
-9. getAverageReview
+## 8. getAverageReview
+This function requires the user_id and a specification if you are pulling their reviews as a driver or host. This function will return the average star rating left for that user as either a driver or host.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L217-L240)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getAverageReview/?receiving_review_type=HOST&user_id=2
 ```
-This function returns:
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```avg_rating``` | JSON | string | Average Star Rating |
+
+**Example**
+
 ```
 {
 	"avg_rating": "4.0000000000000000"
 }
 ```
-10. getDriverReview
+
+## 9. getDriverReview
+This function requires the driver_id of the driver being reviewed. This function will provide a list of review information corresponding to the affiliated driver_id.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L242-L276)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getDriverReview/?driver_id=1
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```first_name``` | JSON | string | First Name |
+| ```last_name``` | JSON | string | Last Name |
+| ```review_id``` | JSON | int | Review ID |
+| ```review_date``` | JSON | string | Date of Review |
+| ```stars``` | JSON | string | # of stars out of 5 |
+| ```subject``` | JSON | string | contents of review |
+| ```message``` | JSON | string | message |
+| ```receiving_review_type``` | JSON | string | States if driver or host is receiving review |
+| ```host_id``` | JSON | int | Host ID |
+| ```driver_id``` | JSON | int | Driver ID |
+| ```img_url``` | JSON | string | image url |
+
+**Example**
+
 ```
 {
 	"reviews": [
@@ -205,12 +352,33 @@ This function returns:
 }
 ```
 
-11. getHostReview
+## 10. getHostReview
+This function requires the host_id of the host being reviewed. This function will provide a list of review information corresponding to the affiliated host_id.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L278-L311)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getHostReview/?host_id=1
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```first_name``` | JSON | string | First Name |
+| ```last_name``` | JSON | string | Last Name |
+| ```review_id``` | JSON | int | Review ID |
+| ```review_date``` | JSON | string | Date of Review |
+| ```stars``` | JSON | string | # of stars out of 5 |
+| ```subject``` | JSON | string | contents of review |
+| ```message``` | JSON | string | message |
+| ```receiving_review_type``` | JSON | string | States if driver or host is receiving review |
+| ```host_id``` | JSON | int | Host ID |
+| ```driver_id``` | JSON | int | Driver ID |
+| ```img_url``` | JSON | string | image url |
+
+**Example**
+
 ```
 {
 	"reviews": [
@@ -230,12 +398,24 @@ This function returns:
 	]
 }
 ```
-12. getChargerPhotos
+
+## 11. getChargerPhotos
+This function requires you pass in a charger id. The function will return every uploaded photo associated with that unique charger id.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L313-L331)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getChargerPhotos/?cid=1
 ```
-This function returns:
+
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```img_url``` | JSON | string | image url |
+
+**Example**
+
 ```
 {
 	"photos": [
@@ -246,21 +426,61 @@ This function returns:
 }
 ```
 
-13. getVehicle
+## 12. getVehicle
+This function requires you pass in a user id. The function will return the vehicle information associated with a user.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L333-L351)
+
 This function requires input of the form:
 ```
 https://18.225.8.255/getRequest/?host_id=1
 ```
-This function returns:
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```user_id``` | JSON | int | user id |
+| ```lics_number``` | JSON | string | license plate number |
+| ```model``` | JSON | string | car model |
+| ```color``` | JSON | string | car color |
+
+**Example**
+
 ```
 {
-	"driver_ids": [
-		1,
-		3
-	]
+	"user_id": 1,
+        "lics_number": "hdidh2",
+        "model": "Toyota Camry",
+        "color": "blue"
 }
 ```
 
+## 13. getActivities
+This function requires you pass in a user id. The function will return the activity affiliated with that user such as past charging sessions.
+
+[link to source code](https://github.com/akkwang/chargEVrywhere/blob/8decfc00c7537f24c38b663153abdc176ced1083/app/views.py#L371-L392)
+
+This function requires input of the form:
+```
+https://18.225.8.255/getRequest/?user_id=1
+```
+**Returns:**
+| Key  | Location | Type | Description|
+| --- | --- | --- | --- |
+| ```host_id``` | JSON | int | host id |
+| ```driver_id``` | JSON | int | driver id |
+| ```duration``` | JSON | string | duration of charge |
+| ```cost``` | JSON | string | total cost of charge |
+
+**Example**
+
+```
+{
+	"host_id": 1,
+        "driver_id": 2,
+        "duration": "00:10",
+        "cost": "5.55"
+}
+```
 # POST
 ## 1. postUser2
 When a user signs up on our app, we need to create a new profile for the user. In the previous section we discussed how we accomplish this using the postUser function. However, if user the wishes to add a profile picture when they sign up, we instead require the postUserr2 function. This function works very similarly to our postUser function, but includes an added field for the image url. Our backend function adds all of the user data that is added by our original function, with the additional image_url field, which tells us how to find the user’s profile picture. This function requires input of the form:
@@ -657,7 +877,7 @@ Endpoint:  ```POST /PostChargerAvailability /```
 }
 ```
 
-## 10. PostActivity
+## 11. PostActivity
 This function is needed to store the charging sessions that have previously occurred. 
 
 [link to source code](https://github.com/akkwang/chargEVrywhere/blob/fbc4e3f4ff732d69fa19bed956514fa527a71d52/app/views.py#L653)
